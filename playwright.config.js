@@ -31,7 +31,8 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'on-first-retry',
-    baseURL: envConfig.baseURL
+    baseURL: envConfig.baseURL,
+    storageState: 'playwright/.auth/user.json',
   },
 
   projects: [

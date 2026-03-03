@@ -1,6 +1,8 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 
-test('Login to Salesforce', async ({ page }) => {
+
+test('login and save session', async ({ page }) => {
+  // Go to Salesforce login page
   await page.goto('https://login.salesforce.com/');
 
   // Fill username
@@ -9,14 +11,16 @@ test('Login to Salesforce', async ({ page }) => {
   // Fill password
   await page.fill('#password', '@Blaze18');
 
-  // Click Login button
+  // Click Login
   await page.click('#Login');
 
-  // After login success, just wait for page load
+  // After successful login, wait for dashboard/home page
   await page.waitForLoadState('networkidle');
 
-  // Save session
-  await page.context().storageState({ path: 'storageState.json' });
+  // Save authenticated session (cookies + localStorage)
+  await page.context().storageState({
+    path: 'auth.json',
+  });
 });
 
 test('Invalid Password', async ({ page }) => {
@@ -34,3 +38,5 @@ test('Empty Fields', async ({ page }) => {
   await expect(page.locator('#error')).toBeVisible();
   await page.waitForTimeout(5000);
 });
+
+
